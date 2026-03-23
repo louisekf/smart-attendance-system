@@ -166,7 +166,7 @@ function ReportsPage() {
 
                     {/* Stats globales */}
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}>
-                        <StatBox label="Total" value={result.total || 0} color="#1F4E79" />
+                        <StatBox label="Total" value={(result.totalPresents || 0) + (result.totalAbsents || 0)} color="#1F4E79" />
                         <StatBox label="Présents" value={result.totalPresents || 0} color="#0F766E" />
                         <StatBox label="Absents"  value={result.totalAbsents  || 0} color="#DC2626" />
                         <StatBox label="Taux" value={`${result.tauxPresence || 0}%`}

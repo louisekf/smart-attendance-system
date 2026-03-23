@@ -1,9 +1,12 @@
 import { API_BASE_URL } from '@/api/config'
 
 export async function fetchJson(path, options = {}) {
+    const token = getToken()
+
     const response = await fetch(`${API_BASE_URL}${path}`, {
         headers: {
-            'Content-Type': 'application/json',
+            'Content-Type' : 'application/json',
+            ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
             ...(options.headers || {}),
         },
         ...options,
@@ -21,4 +24,18 @@ export async function fetchJson(path, options = {}) {
 
     if (response.status === 204) return null
     return response.json()
+}
+
+function getToken() {
+    try {
+        const keys    = Object.keys(localStorage)
+        const userKey = keys.find(k => k.startsWith('oidc.user:'))
+        if (userKey) {
+            const user = JSON.parse(localStorage.getItem(userKey))
+            return user?.id_token || null
+        }
+    } catch (e) {
+        return null
+    }
+    return null
 }

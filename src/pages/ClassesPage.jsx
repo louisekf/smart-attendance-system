@@ -105,7 +105,7 @@ function ClassesPage() {
                 ) : classes.length === 0 ? (
                     <Empty message="Aucune classe enregistrée. Créez votre première classe." />
                 ) : (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12 }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
                         {classes.map(cl => (
                             <div key={cl.classeId} style={{
                                 border: '1px solid #E2EAF4',
@@ -119,7 +119,7 @@ function ClassesPage() {
                                             {cl.niveau}
                                         </p>
                                         <p style={{ margin: '2px 0 0', fontSize: 13, color: '#64748B' }}>{cl.filiere}</p>
-                                        <p style={{ margin: '4px 0 0', fontSize: 11, color: '#94A3B8' }}>{cl.classeId}</p>
+                                        <p style={{ margin: '4px 0 0', fontSize: 11, color: '#94A3B8' }}>{cl.niveau} — {cl.filiere}</p>
                                     </div>
                                     <Badge color="blue">Classe</Badge>
                                 </div>
